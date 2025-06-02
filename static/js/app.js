@@ -496,10 +496,18 @@ class YouTubeAnalyzer {
         if (!sessionId) return;
         
         // Check if analysis is running
-        const statusBadge = document.querySelector('.badge:contains("Running")');
+        const runningBadges = document.querySelectorAll('.badge');
+        let hasRunningStatus = false;
+        
+        runningBadges.forEach(badge => {
+            if (badge.textContent.includes('Running')) {
+                hasRunningStatus = true;
+            }
+        });
+        
         const progressBar = document.getElementById('progressBar');
         
-        if (statusBadge || progressBar) {
+        if (hasRunningStatus || progressBar) {
             this.startStatusPolling(sessionId);
         }
     }
